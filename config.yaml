@@ -1,0 +1,32 @@
+
+flows:
+   - "tests/**"  
+#  - "tests/auth/**"
+#includeTags:
+   # - regression
+    # - smoke 
+
+#executionOrder:
+##   continueOnFailure : true
+#   flowsOrder:
+#      - login_test
+#     - Select_Pro_Plan    
+platform:
+  android:
+    disableAnimations: true
+  ios:
+    disableAnimations: true
+
+testOutputDir: ./maestro-output
+
+
+# Maestro Cloud
+# baseLineBranch : main
+# notifications:
+#   email: 
+#      enabled : true
+#      recipients : ["hadeelbeiruti@gmail.com"]
+# slack:
+ #  enabled: true
+  # channels: ['qa']      
+

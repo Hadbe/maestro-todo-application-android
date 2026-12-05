@@ -1,0 +1,50 @@
+appId: com.qacart.todo_app
+tags: 
+    - smoke
+---
+- launchApp:
+    clearState: true
+
+- assertVisible:
+    id: "auth_title"
+
+- runFlow: 
+    label: "Login Flow"
+    file:  "../../flows/auth/login_flow.yaml"
+    env:  
+        EMAIL: "user@qacart.com"
+        PASSWORD: "Test@1234"
+
+- assertVisible:
+    id: "plan_name"
+    text: "Free plan"
+
+# add the flow here
+- runFlow: 
+    label: "Upgarde Plan Flow"
+
+    file : "../../flows/plans/upgrade-plan.yaml"
+    env: 
+        PLAN_ID : 5
+     
+- assertVisible:
+    id: "plan_name"
+    text: "Starter Plan"
+- assertVisible:
+    id: "plan_usage"
+    text: "0 / 5"         
+
+
+- assertVisible:
+    id: "cancel_subscription_button"
+
+
+
+
+
+    
+  
+    
+
+
+

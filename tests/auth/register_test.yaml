@@ -1,0 +1,23 @@
+appId: com.qacart.todo_app
+tags:
+    - smoke
+name : "Should be able to register"    
+---
+- launchApp:
+    clearState: true
+
+- assertVisible:
+    id: "auth_title"
+
+- runFlow: 
+    label: "Regitseration Steps"
+    file: "../../flows/auth/register_flow.yaml"
+    env : 
+    #    EMAIL : "hatem@qacart.com"
+     #   PASSWORD : "test@1234"
+        PASSWORD: ${PASSWORD || "test@1234"}  
+        # this will select PASSWORD if it passes through CLI ( -e ) else it will select test@1234
+
+- assertVisible:
+    id: "plan_name"
+    text: "Free plan"
